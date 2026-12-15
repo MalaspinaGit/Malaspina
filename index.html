@@ -41,7 +41,6 @@
       justify-content: space-between;
     }
 
-    /* Barra superiore con i 9 pallini */
     header {
       display: flex;
       justify-content: flex-end;
@@ -74,7 +73,6 @@
       fill: currentColor;
     }
 
-    /* Menu a tendina stile Google */
     .apps-menu {
       position: absolute;
       top: 62px;
@@ -134,7 +132,6 @@
       max-width: 82px;
     }
 
-    /* Area centrale con ricerca DuckDuckGo NoAI */
     main {
       display: flex;
       flex-direction: column;
@@ -222,56 +219,7 @@
       </svg>
     </button>
 
-    <div class="apps-menu" id="appsMenu">
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#EA4335;">M</div>
-        <span class="app-name">Gmail</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#34A853;">D</div>
-        <span class="app-name">Drive</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#0F9D58;">CL</div>
-        <span class="app-name">Classroom</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#4285F4;">Doc</div>
-        <span class="app-name">Documenti</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#0F9D58;">Fog</div>
-        <span class="app-name">Fogli</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#F4B400;">Pre</div>
-        <span class="app-name">Presentazioni</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#673AB7;">Mod</div>
-        <span class="app-name">Moduli</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#1A73E8;">Cal</div>
-        <span class="app-name">Calendar</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#00897B;">Meet</div>
-        <span class="app-name">Meet</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#3F51B5;">Sit</div>
-        <span class="app-name">Sites</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#00AC47;">Chat</div>
-        <span class="app-name">Chat</span>
-      </a>
-      <a href="https://google.com" class="app-item">
-        <div class="app-icon" style="background:#2A56C6;">Con</div>
-        <span class="app-name">Contatti</span>
-      </a>
-    </div>
+    <div class="apps-menu" id="appsMenu"></div>
   </header>
 
   <main>
@@ -280,7 +228,7 @@
       <span class="badge-noai">No-AI</span>
     </div>
 
-    <form class="search-form" action="https://duckduckgo.com" method="get">
+    <form class="search-form" id="searchForm" method="get">
       <input 
         type="text" 
         name="q" 
@@ -301,9 +249,37 @@
   <footer></footer>
 
   <script>
-    const appsBtn = document.getElementById('appsBtn');
-    const appsMenu = document.getElementById('appsMenu');
+    const proto = 'https://';
+    const gDomain = 'google.com';
+    const ddgDomain = 'https://duckduckgo.com';
 
+    document.getElementById('searchForm').action = proto + ddgDomain;
+
+    const apps = [
+      { name: 'Gmail', abbr: 'M', color: '#EA4335', sub: 'mail', path: '' },
+      { name: 'Drive', abbr: 'D', color: '#34A853', sub: 'drive', path: '' },
+      { name: 'Classroom', abbr: 'CL', color: '#0F9D58', sub: 'classroom', path: '' },
+      { name: 'Documenti', abbr: 'Doc', color: '#4285F4', sub: 'docs', path: '/document' },
+      { name: 'Fogli', abbr: 'Fog', color: '#0F9D58', sub: 'docs', path: '/spreadsheets' },
+      { name: 'Presentazioni', abbr: 'Pre', color: '#F4B400', sub: 'docs', path: '/presentation' },
+      { name: 'Moduli', abbr: 'Mod', color: '#673AB7', sub: 'docs', path: '/forms' },
+      { name: 'Calendar', abbr: 'Cal', color: '#1A73E8', sub: 'calendar', path: '' },
+      { name: 'Meet', abbr: 'Meet', color: '#00897B', sub: 'meet', path: '' },
+      { name: 'Sites', abbr: 'Sit', color: '#3F51B5', sub: 'sites', path: '' },
+      { name: 'Chat', abbr: 'Chat', color: '#00AC47', sub: 'chat', path: '' },
+      { name: 'Contatti', abbr: 'Con', color: '#2A56C6', sub: 'contacts', path: '' }
+    ];
+
+    const appsMenu = document.getElementById('appsMenu');
+    apps.forEach(app => {
+      const a = document.createElement('a');
+      a.href = proto + app.sub + '.' + gDomain + app.path;
+      a.className = 'app-item';
+      a.innerHTML = `<div class="app-icon" style="background:${app.color};">${app.abbr}</div><span class="app-name">${app.name}</span>`;
+      appsMenu.appendChild(a);
+    });
+
+    const appsBtn = document.getElementById('appsBtn');
     appsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       appsMenu.classList.toggle('open');
@@ -318,4 +294,3 @@
 
 </body>
 </html>
-
